@@ -1,0 +1,191 @@
+Page | 1
+Purple Merit Technologies
+Full-Stack Developer Assessment
+ASSESSMENT INSTRUCTIONS
+Position: Full Stack Developer
+STRICT 24-HOUR DEADLINE - NO EXTENSIONS GRANTED
+❖ Start time begins when the candidate receives the dataset.
+❖ Submission must be done via GitHub commit timestamp + shared deployment links
+before the deadline.
+❖ LATE SUBMISSIONS ARE DISQUALIFIED.
+❖ Do not forget to fill out the Google form sent to you in your email. Not submitting the
+form will disqualify you from the selection process. For your convenience, we are adding
+the form link below:
+FORM LINK: https://forms.gle/pKirxjECycijMc5N8.
+Submission Requirements:
+• Format: Word document (.docx)
+• File Name: Full Stack Developer_Assessment_[Your_Name] _August 2025
+• Email to: [career@purplemerit.com] with subject "PM Assessment Submission - [Your
+Name]"
+Page | 2
+Purple Merit Technologies
+Assessment Overview
+GreenCart Logistics – Delivery Simulation & KPI Dashboard
+GreenCart Logistics is a fictional eco-friendly delivery company that operates in urban areas. You
+have been hired to build an internal tool that simulates delivery operations and calculates KPIs based
+on custom company rules. This tool will help managers experiment with staffing, delivery schedules,
+and route allocations to see their effect on profits and efficiency.
+Assessment Overview
+This is a 24-hour timed assessment designed to evaluate your full-stack development skills across
+backend, frontend, database design, API development, business logic implementation, UI/UX, and
+deployment.
+Tech Stack Requirements
+Backend: Node.js + Express OR Python (Flask/Django)
+Database: MongoDB or PostgreSQL (Cloud-hosted)
+Frontend: React (Hooks) OR Vue.js
+Authentication: JWT or session-based
+Charts: Chart.js or Recharts
+In addition to the suggested technology stack, you are free to use any other programming languages,
+frameworks, or tools of your choice to develop this project.
+Page | 3
+Purple Merit Technologies
+PART 1: Frontend
+• Stack: React (Hooks) or Vue.js
+• Pages Required:
+1. Dashboard: Displays
+▪ Total Profit
+▪ Efficiency Score
+▪ On-time vs Late Deliveries (chart)
+▪ Fuel Cost Breakdown (chart)
+2. Simulation Page:
+▪ Form to set simulation inputs (drivers, start time, max hours/day)
+▪ “Run Simulation” button → fetches backend results & displays new KPIs.
+3. Management Pages: CRUD interfaces for Drivers, Routes, Orders
+• UI Requirements:
+o Responsive design (desktop & mobile)
+o At least 2 charts (Chart.js / Recharts)
+o Clear display of simulation results
+o Real-time updates after simulation
+Page | 4
+Purple Merit Technologies
+PART 2: Backend
+1. Backend (Custom Logic Required)
+• Stack: Node.js + Express OR Python (Flask/Django)
+• Database: MongoDB or PostgreSQL
+• Load initial data from a provided CSV/JSON file containing:
+o Drivers (name, current shift hours, past 7-day work hours)
+o Routes (route ID, distance in km, traffic level, base time)
+o Orders (order ID, value_rs, assigned route, delivery timestamp)
+• Implement CRUD endpoints for:
+o Drivers
+o Routes
+o Orders
+• Implement Simulation Endpoint that:
+1. Accepts inputs:
+▪ Number of available drivers
+▪ Route start time (HH:MM)
+▪ Max hours per driver per day
+2. Reallocates orders to drivers based on input.
+3. Applies company rules (see below) to calculate KPIs.
+4. Returns calculated KPI results to the frontend.
+Must include data validation & error handling:
+• Invalid/missing parameters should return a structured JSON error response with appropriate
+HTTP status codes.
+Page | 5
+Purple Merit Technologies
+• Backend must handle invalid/missing request parameters gracefully (with proper HTTP status
+codes & error messages).
+• Example: If a simulation input is negative or exceeds driver count, return a structured error
+response.
+2. Company Rules (Custom & Proprietary)
+These rules are only in this document — not public knowledge.
+1. Late Delivery Penalty: If delivery time > (base route time + 10 minutes), apply ₹50 penalty
+to that order.
+2. Driver Fatigue Rule: If a driver works >8 hours in a day, their delivery speed decreases by
+30% the next day.
+3. High-Value Bonus: If order value > ₹1000 AND delivered on time → add 10% bonus to
+order profit.
+4. Fuel Cost Calculation:
+o Base cost: ₹5/km per route
+o If traffic level is "High" → +₹2/km fuel surcharge
+5. Overall Profit:
+o Sum of (order value + bonus – penalties – fuel cost)
+6. Efficiency Score:
+o Formula: Efficiency = 𝑂𝑛𝑇𝑖𝑚𝑒 𝐷𝑒𝑙𝑖𝑣𝑒𝑟𝑖𝑒𝑠
+𝑇𝑜𝑡𝑎𝑙 𝐷𝑒𝑙𝑖𝑣𝑒𝑟𝑖𝑒𝑠
+× 100
+Page | 6
+Purple Merit Technologies
+PART 3: Requirements
+• Authentication: Simple login system (JWT or session-based) so only managers can use the
+tool.
+• Password hashing (bcrypt/argon2).
+• JWT or session-based auth.
+• Environment variables in. env (excluded via. gitignore).
+• CORS configuration for secure API access.
+• Data Persistence: Simulation results should be saved in DataBase with timestamp. Include
+ability to view past simulation history.
+• Testing: At least 5-unit tests for backend logic. Bonus for integration tests or frontend unit
+tests.
+• Deployment:
+o Backend: Render / Railway / Heroku / Vercel (public API endpoints)
+o Frontend: Vercel / Netlify (public URL)
+o Database: Cloud-hosted (MongoDB Atlas or Neon/PostgreSQL)
+Page | 7
+Purple Merit Technologies
+PART 4: Documentation Requirements
+• README.md must include:
+1. Project Overview & Purpose.
+2. Setup steps
+3. Tech Stack Used
+4. Setup Instructions (Frontend & Backend)
+5. Environment Variables (list without actual values)
+6. Deployment Instructions
+7. API Documentation:
+▪ Swagger/OpenAPI spec or Postman Collection link.
+▪ Example requests & responses
+Page | 8
+Purple Merit Technologies
+PART 5: Deliverables
+1. GitHub Repository (Frontend & Backend)
+o A single GitHub repository containing both frontend and backend source code,
+organized into separate folders (e.g., /frontend and /backend).
+o Must include proper commit history — bulk single commits (e.g., “final commit”)
+will be considered poor practice.
+o All sensitive credentials must be stored in .env files and excluded from the repository
+using. gitignore.
+o The repository must be public so the review panel can access it without special
+permissions.
+2. Live Deployment Links
+o Frontend Deployment: Must be hosted on Vercel, Netlify, or equivalent.
+o Backend Deployment: Must be hosted on Render, Railway, AWS, or equivalent,
+and accessible via public API endpoints.
+o Database: Must be cloud-hosted (e.g., MongoDB Atlas, Neon/PostgreSQL).
+o All URLs for deployed applications (frontend, backend, API docs) must be clearly
+listed in the README.
+3. README File (Setup Instructions & Tech Stack)
+1. A comprehensive README file in Markdown format.
+2. Must include:
+❖ Project Overview — what the application does and its purpose.
+❖ Tech Stack — all major libraries, frameworks, and tools used.
+❖ Setup Instructions — step-by-step guide to run the project locally (both frontend &
+backend).
+❖ Environment Variables — list of variables required in. env (without revealing
+actual values).
+❖ Deployment Instructions — how the app was deployed (platform, steps taken).
+❖ API Documentation — list of available endpoints with request/response examples.
+Page | 9
+Purple Merit Technologies
+4. Screen-Recorded Walkthrough Video (8–10 minutes)
+o A clear, narrated screen recording showing:
+▪ User login & role-based access control in action.
+▪ Creating, editing, and deleting tasks.
+▪ AI simulation feature generating summaries and tags.
+▪ Filtering/searching tasks.
+▪ How the app looks and works on both desktop & mobile views.
+▪ Quick backend API demonstration (using Postman or browser).
+▪ Live deployment links in action.
+o Must be uploaded to Google Drive (public link), YouTube (unlisted), or any
+shareable video link.
+5. Bonus (Not Mandatory, but Adds Weight to Your Application)
+o Unit & integration tests for backend APIs and/or frontend components.
+o Dockerized setup for both backend and frontend.
+o CI/CD pipeline configuration (GitHub Actions, GitLab CI, etc.).
+o Caching for simulation results
+6. Time Constraint & Submission
+• Time Limit: 24 hours from the time you receive the dataset & credentials.
+• Submit:
+1. GitHub Repo Link
+2. Live Deployment Links
+3. Walkthrough Video Link
+• Late submissions will be disqualified unless pre-approved.

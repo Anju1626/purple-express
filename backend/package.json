@@ -1,0 +1,39 @@
+{
+  "name": "greencart-logistics-backend",
+  "version": "1.0.0",
+  "description": "Backend API for GreenCart Logistics - Delivery Simulation & KPI Dashboard",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "seed": "node src/utils/seedData.js"
+  },
+  "keywords": ["logistics", "delivery", "simulation", "kpi", "express", "mongodb"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "express-validator": "^7.0.1",
+    "express-rate-limit": "^6.10.0",
+    "dotenv": "^16.3.1",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.2",
+    "csv-parser": "^3.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.6.4",
+    "supertest": "^6.3.3",
+    "@types/jest": "^29.5.5"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
